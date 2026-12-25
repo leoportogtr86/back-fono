@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { register, login, verifyToken } from '../services/authService';
+import { register, login } from '../services/authService';
 import { ICreateFonoaudiologoData } from '../interfaces';
 
 export const registerHandler = async (req: Request, res: Response) => {
@@ -22,21 +22,4 @@ export const loginHandler = async (req: Request, res: Response) => {
   }
 };
 
-export const verifyTokenHandler = (
-  req: Request,
-  res: Response,
-  next: Function,
-) => {
-  const token = req.headers.authorization?.split(' ')[1];
-  if (!token) {
-    return res.status(401).json({ error: 'Token not provided' });
-  }
-  try {
-    const decoded = verifyToken(token);
-    // @ts-ignore
-    req.user = decoded;
-    next();
-  } catch (error) {
-    res.status(401).json({ error: (error as Error).message });
-  }
-};
+export { verifyTokenHandler } from '../middlewares/authMiddleware';

@@ -85,5 +85,5 @@ export interface ICreateFonoaudiologoData {
 }
 
 export interface AuthenticatedRequest extends Request {
-  user?: IFonoaudiologo;
+  user?: Pick<IFonoaudiologo, 'id' | 'email'>;
 }

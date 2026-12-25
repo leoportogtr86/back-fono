@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { AuthenticatedRequest } from '../interfaces';
 import {
   getAllFonoaudiologos,
   getFonoaudiologoById,
@@ -8,10 +9,10 @@ import {
 } from '../services/fonoaudiologoService';
 
 export const getAllFonoaudiologosHandler = async (
-  req: Request,
+  req: AuthenticatedRequest,
   res: Response,
 ) => {
-  const fonoaudiologos = await getAllFonoaudiologos();
+  const fonoaudiologos = await getAllFonoaudiologos(req.user!.id);
   res.json(fonoaudiologos);
 };
 

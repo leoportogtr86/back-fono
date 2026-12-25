@@ -3,6 +3,9 @@ import cors from 'cors';
 import morgan from 'morgan';
 import router from './routes';
 import helmet from 'helmet';
+import { requireJwtSecret } from './security/auth';
+
+requireJwtSecret();
 
 const app = express();
 

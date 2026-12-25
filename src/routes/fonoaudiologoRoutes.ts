@@ -8,7 +8,7 @@ import {
 } from '../controllers/fonoaudiologoController';
 import { validateFonoaudiologo } from '../middlewares/fonoaudiologoValidation';
 import { handleValidation } from '../middlewares/handleValidation';
-import { verifyTokenHandler } from '../controllers/authController';
+import { requireOwnFonoaudiologo, verifyTokenHandler } from '../middlewares/authMiddleware';
 
 const fonoaudiologoRouter = Router();
 
@@ -20,6 +20,7 @@ fonoaudiologoRouter.get(
 fonoaudiologoRouter.get(
   '/fonoaudiologos/:id',
   verifyTokenHandler,
+  requireOwnFonoaudiologo,
   getFonoaudiologoByIdHandler,
 );
 fonoaudiologoRouter.post(
@@ -34,11 +35,13 @@ fonoaudiologoRouter.put(
   validateFonoaudiologo,
   handleValidation,
   verifyTokenHandler,
+  requireOwnFonoaudiologo,
   updateFonoaudiologoHandler,
 );
 fonoaudiologoRouter.delete(
   '/fonoaudiologos/:id',
   verifyTokenHandler,
+  requireOwnFonoaudiologo,
   deleteFonoaudiologoHandler,
 );
 
